@@ -1,0 +1,71 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 1 — Таблиця множення</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        nav { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ccc; }
+        nav a { margin-right: 15px; text-decoration: none; color: #0366d6; font-weight: bold; }
+        table { border-collapse: collapse; text-align: center; margin-top: 15px; }
+        th, td { border: 1px solid #333; padding: 8px 12px; }
+        th { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">Головна</a>
+        <a href="task.html">Завдання (варіант)</a>
+        <a href="team.html">Команда</a>
+    </nav>
+
+    <h1 id="title">Таблиця множення</h1>
+    <table id="mult-table"></table>
+
+    <script>
+        // Варіант 1:
+        const N = 1;
+
+        document.getElementById('title').textContent = `Таблиця множення (варіант N = ${N})`;
+        const table = document.getElementById('mult-table');
+
+        const cols = [];
+        for (let i = 21; i <= 30; i++) {
+            cols.push(i * N);
+        }
+
+        const rows = [];
+        for (let i = 0; i < 10; i++) {
+            rows.push(25 + i * 5);
+        }
+
+        const headerRow = document.createElement('tr');
+        const cornerCell = document.createElement('th');
+        cornerCell.textContent = '×';
+        headerRow.appendChild(cornerCell);
+
+        cols.forEach(colVal => {
+            const th = document.createElement('th');
+            th.textContent = colVal;
+            headerRow.appendChild(th);
+        });
+        table.appendChild(headerRow);
+
+        rows.forEach(rowVal => {
+            const tr = document.createElement('tr');
+            const rowHeader = document.createElement('th');
+            rowHeader.textContent = rowVal;
+            tr.appendChild(rowHeader);
+
+            cols.forEach(colVal => {
+                const td = document.createElement('td');
+                td.textContent = rowVal * colVal;
+                tr.appendChild(td);
+            });
+
+            table.appendChild(tr);
+        });
+    </script>
+
+</body>
+</html>

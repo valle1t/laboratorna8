@@ -1,84 +1,26 @@
-<!DOCTYPE html>
-<html lang="uk">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Завдання 1 — Таблиця множення</title>
+    <title>Головна — Про автора</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-        table {
-            border-collapse: collapse;
-            text-align: center;
-        }
-        th, td {
-            border: 1px solid #333;
-            padding: 8px 12px;
-        }
-        th {
-            background-color: #f0f0f0;
-            font-weight: bold;
-        }
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        nav { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ccc; }
+        nav a { margin-right: 15px; text-decoration: none; color: #0366d6; font-weight: bold; }
     </style>
 </head>
 <body>
 
-    <h2 id="title">Таблиця множення</h2>
-    <table id="mult-table"></table>
+    <nav>
+        <a href="index.html">Головна</a>
+        <a href="task.html">Завдання (варіант)</a>
+        <a href="team.html">Команда</a>
+    </nav>
 
-    <script>
-        // ВКАЖІТЬ ТУТ СВІЙ НОМЕР ВАРІАНТА N:
-        const N = 1;
-
-        document.getElementById('title').textContent = `Таблиця множення (варіант N = ${N})`;
-        const table = document.getElementById('mult-table');
-
-        // Формуємо масив значень для стовпців: числа від 21 до 30, помножені на N
-        const cols = [];
-        for (let i = 21; i <= 30; i++) {
-            cols.push(i * N);
-        }
-
-        // Формуємо масив значень для рядків: 10 чисел, кратних 5, починаючи з 25
-        const rows = [];
-        for (let i = 0; i < 10; i++) {
-            rows.push(25 + i * 5); // 25, 30, 35, ..., 70
-        }
-
-        // Створюємо верхній рядок заголовків (значення стовпців)
-        const headerRow = document.createElement('tr');
-        const cornerCell = document.createElement('th');
-        cornerCell.textContent = '×';
-        headerRow.appendChild(cornerCell);
-
-        cols.forEach(colVal => {
-            const th = document.createElement('th');
-            th.textContent = colVal;
-            headerRow.appendChild(th);
-        });
-        table.appendChild(headerRow);
-
-        // Створюємо 10 рядків даних
-        rows.forEach(rowVal => {
-            const tr = document.createElement('tr');
-
-            // Лівий заголовок (значення рядка)
-            const rowHeader = document.createElement('th');
-            rowHeader.textContent = rowVal;
-            tr.appendChild(rowHeader);
-
-            // 10 комірок із результатами множення
-            cols.forEach(colVal => {
-                const td = document.createElement('td');
-                td.textContent = rowVal * colVal;
-                tr.appendChild(td);
-            });
-
-            table.appendChild(tr);
-        });
-    </script>
+    <h1>Інформація про автора</h1>
+    <p><strong>Прізвище та ім'я:</strong> Сарабун Олександр</p>
+    <p><strong>Група:</strong> CI-12</p>
+    <p>Цей сайт створено в рамках виконання лабораторної роботи №8.</p>
 
 </body>
 </html>
